@@ -12,6 +12,7 @@ from supabase import create_client
 
 from submit import submit_bp
 from events import events_bp
+from api import api_bp
 
 load_dotenv()
 supabase = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"])
@@ -21,6 +22,7 @@ app.secret_key = os.environ["FLASK_SECRET_KEY"]
 app.register_blueprint(auth)
 app.register_blueprint(submit_bp)
 app.register_blueprint(events_bp)
+app.register_blueprint(api_bp)
 
 
 
