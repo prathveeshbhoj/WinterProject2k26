@@ -2,6 +2,9 @@ import os
 from datetime import datetime, timezone
 from html import escape
 
+from flask import session
+from auth import auth
+
 import folium
 from dotenv import load_dotenv
 from flask import Flask
@@ -11,6 +14,8 @@ load_dotenv()
 supabase = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"])
 
 app = Flask(__name__)
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
+app.register_blueprint(auth)
 
 @app.route("/")
 def home():
@@ -31,6 +36,13 @@ def home():
                  f"<a href='{link}' target='_blank'>Directions</a>")
         folium.Marker([lat, lng], popup=folium.Popup(popup, max_width=250)).add_to(campus_map)
 
+    if "username" in session:
+        bar = f"Hi {escape(session['username'])} | <a href='/logout'>Log out</a>"
+    else:
+        bar = "<a href='/login'>Log in</a> | <a href='/signup'>Sign up</a>"
+    campus_map.get_root().html.add_child(folium.Element(
+        f"<div style='position:fixed;top:10px;right:10px;z-index:9999;"
+        f"background:white;color:black;padding:8px'>{bar}</div>"))
     return campus_map.get_root().render()
 
 if __name__ == "__main__":
