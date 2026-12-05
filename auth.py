@@ -63,7 +63,8 @@ def login():
                         raise
                     username = f"{username}-{user.id[:8]}"
                     client.table("profiles").insert({"id": user.id, "username": username}).execute()
-
+            session["access_token"] = client.auth.get_session().access_token
+            session["expires_at"] = client.auth.get_session().expires_at
             session["user_id"] = user.id
             session["username"] = username
             return redirect("/")

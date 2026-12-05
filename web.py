@@ -10,25 +10,32 @@ from dotenv import load_dotenv
 from flask import Flask
 from supabase import create_client
 
+from submit import submit_bp
+
 load_dotenv()
 supabase = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"])
 
 app = Flask(__name__)
 app.secret_key = os.environ["FLASK_SECRET_KEY"]
 app.register_blueprint(auth)
+app.register_blueprint(submit_bp)
 
 @app.route("/")
 def home():
     now = datetime.now(timezone.utc).isoformat()
     result = (supabase.table("bhandaras")
-        .select("food_details, locations(name, latitude, longitude)")
+        .select("food_details, latitude, longitude, place_name, locations(name, latitude, longitude)")
         .gt("ends_at", now)
         .execute())
 
     campus_map = folium.Map(location=[28.545, 77.192], zoom_start=16)
 
     for b in result.data:
-        place = b["locations"]
+        if b["locations"]:
+            place = b["locations"]
+        else:
+            place = {"name": b["place_name"] or "Pinned spot",
+                     "latitude": b["latitude"], "longitude": b["longitude"]}
         lat, lng = place["latitude"], place["longitude"]
         link = f"https://www.google.com/maps/dir/?api=1&destination={lat},{lng}"
         popup = (f"<b>{escape(place['name'])}</b><br>"
@@ -37,7 +44,7 @@ def home():
         folium.Marker([lat, lng], popup=folium.Popup(popup, max_width=250)).add_to(campus_map)
 
     if "username" in session:
-        bar = f"Hi {escape(session['username'])} | <a href='/logout'>Log out</a>"
+        bar = f"Hi {escape(session['username'])} | <a href='/submit'>Submit bhandara</a> | <a href='/logout'>Log out</a>"
     else:
         bar = "<a href='/login'>Log in</a> | <a href='/signup'>Sign up</a>"
     campus_map.get_root().html.add_child(folium.Element(
