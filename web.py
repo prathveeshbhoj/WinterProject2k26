@@ -13,6 +13,8 @@ from supabase import create_client
 from submit import submit_bp
 from events import events_bp
 from api import api_bp
+from api_auth import api_auth
+from social import social
 
 load_dotenv()
 supabase = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"])
@@ -23,6 +25,8 @@ app.register_blueprint(auth)
 app.register_blueprint(submit_bp)
 app.register_blueprint(events_bp)
 app.register_blueprint(api_bp)
+app.register_blueprint(api_auth)
+app.register_blueprint(social)
 
 
 

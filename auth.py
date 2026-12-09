@@ -70,6 +70,7 @@ def finish_login(client, user, auth_session):
     session["username"] = username
     session["access_token"] = auth_session.access_token
     session["expires_at"] = auth_session.expires_at
+    session["refresh_token"] = auth_session.refresh_token
 
 @auth.route("/signup", methods=["GET", "POST"])
 def signup():
