@@ -5,6 +5,8 @@ from html import escape
 from flask import session
 from auth import auth
 
+from api_write import api_write
+
 import folium
 from dotenv import load_dotenv
 from flask import Flask
@@ -27,6 +29,7 @@ app.register_blueprint(events_bp)
 app.register_blueprint(api_bp)
 app.register_blueprint(api_auth)
 app.register_blueprint(social)
+app.register_blueprint(api_write)
 
 
 
