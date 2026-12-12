@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from flask import Blueprint, jsonify, request, session
@@ -10,6 +10,7 @@ from api_auth import login_required, user_client
 api_write = Blueprint("api_write", __name__, url_prefix="/api")
 EVENT_CATEGORIES = ["tech", "cultural", "sports", "talk"]
 IST = ZoneInfo("Asia/Kolkata")
+DAILY_LIMIT = 10
 EVENT_FIELDS = ("id, title, category, description, starts_at, ends_at, "
                 "latitude, longitude, place_name, locations(name, latitude, longitude)")
 
@@ -54,12 +55,22 @@ def upcoming_events(client, categories=None):
 
 # ---------- submitting: one form for events and bhandaras ----------
 
+def over_limit(client, table):
+    since = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    result = (client.table(table).select("id", count="exact")
+              .eq("submitted_by", session["user_id"])
+              .gte("created_at", since).limit(1).execute())
+    return (result.count or 0) >= DAILY_LIMIT
+
 def save(table, row):
+    client = user_client()
+    if over_limit(client, table):
+        return bad(f"You can submit up to {DAILY_LIMIT} per day. Try again tomorrow.", 429)
     try:
-        user_client().table(table).insert(row).execute()
+        client.table(table).insert(row).execute()
     except APIError as e:
         return bad(e.message)
-    return jsonify({"message": "Submitted! It will appear after approval."})
+    return jsonify({"message": "Submitted! It is now live."})
 
 def handle_submission(data):
     allowed = EVENT_CATEGORIES + ["bhandara"]

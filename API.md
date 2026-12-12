@@ -72,7 +72,7 @@ Submit body, using either a saved place or a pinned spot:
 ```
 
 Times without a timezone are treated as IST. `food_details` is capped at 200 characters.
-New submissions are hidden until the backend owner approves them in Supabase.
+New submissions go live straight away. Each user can submit up to 10 per day (the API returns 429 after that).
 
 ## Events and interests
 
@@ -98,8 +98,8 @@ Submit body. The location is optional, so leave it out for an online event:
 
 Instead of `location_id` you can send `latitude`, `longitude` and `place_name`, as for bhandaras.
 `ends_at` is optional. Times without a timezone are treated as IST. The title is capped at 100
-characters and the description at 500. New events are hidden until the backend owner approves
-them in Supabase. `static/submit-event.html` is a plain working example of the form.
+characters and the description at 500. New events go live straight away, with the same limit
+of 10 per day. `static/submit-event.html` is a plain working example of the form.
 
 **Bhandaras use the same endpoint.** Send `"category": "bhandara"` and it is saved as a bhandara,
 so it shows in `GET /api/bhandaras` and on the map, not in the events lists. For a bhandara the
@@ -170,7 +170,8 @@ Redirect URLs.
 ## Not built yet
 
 - Editing profiles, uploading pictures, deleting messages.
-- An admin screen. For now bhandaras are approved in Supabase (Table Editor, `approved = true`).
+- Moderation tools. Everything goes live immediately; the backend owner hides a bad submission by
+  setting `approved` to false in Supabase.
 - Instant message delivery. For now it is polling.
 - After Google login the user lands on `/` (the plain map page). Tell the backend owner your
   home page path and it will be changed.
