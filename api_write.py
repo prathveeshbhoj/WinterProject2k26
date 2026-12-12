@@ -163,3 +163,49 @@ def set_my_interests():
         client.table("user_interests").insert(
             [{"user_id": session["user_id"], "category": c} for c in chosen]).execute()
     return jsonify(chosen)
+
+# ---------- my submissions ----------
+
+def pick_place(row):
+    if row["locations"]:
+        return row["locations"]
+    if row["latitude"] is not None and row["longitude"] is not None:
+        return {"name": row["place_name"] or "Pinned spot",
+                "latitude": row["latitude"], "longitude": row["longitude"]}
+    return None
+
+@api_write.route("/my-submissions")
+@login_required
+def my_submissions():
+    client = user_client()
+    me = session["user_id"]
+    bhandaras = (client.table("bhandaras")
+                 .select("id, starts_at, ends_at, food_details, approved, latitude, "
+                         "longitude, place_name, locations(name, latitude, longitude)")
+                 .eq("submitted_by", me).order("starts_at", desc=True)
+                 .limit(50).execute().data)
+    events = (client.table("events").select(EVENT_FIELDS + ", approved")
+              .eq("submitted_by", me).order("starts_at", desc=True)
+              .limit(50).execute().data)
+    return jsonify({
+        "bhandaras": [{"id": b["id"], "place": pick_place(b), "food": b["food_details"],
+                       "starts_at": b["starts_at"], "ends_at": b["ends_at"],
+                       "hidden": not b["approved"]} for b in bhandaras],
+        "events": [{**shape_event(e), "hidden": not e["approved"]} for e in events],
+    })
+
+def delete_mine(table, row_id):
+    result = user_client().table(table).delete().eq("id", row_id).execute()
+    if not result.data:
+        return bad("Not found, or it isn't yours", 404)
+    return jsonify({"ok": True})
+
+@api_write.route("/bhandaras/<int:row_id>", methods=["DELETE"])
+@login_required
+def delete_bhandara(row_id):
+    return delete_mine("bhandaras", row_id)
+
+@api_write.route("/events/<int:row_id>", methods=["DELETE"])
+@login_required
+def delete_event(row_id):
+    return delete_mine("events", row_id)

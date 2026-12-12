@@ -107,6 +107,17 @@ so it shows in `GET /api/bhandaras` and on the map, not in the events lists. For
 `description` is saved as the food details (or send `food_details`). `POST /api/bhandaras` still
 works and does the same thing. This means the frontend needs only one "Submit" form.
 
+## My submissions
+
+| Endpoint | Notes |
+|---|---|
+| `GET /api/my-submissions` | `{"bhandaras": [...], "events": [...]}`: everything this user submitted, newest first (up to 50 of each). `hidden` is true if the backend owner took it down |
+| `DELETE /api/bhandaras/<id>` | Delete one of your own bhandaras. 404 if it doesn't exist or isn't yours |
+| `DELETE /api/events/<id>` | The same, for events |
+
+Bhandara item: `{"id", "place", "food", "starts_at", "ends_at", "hidden"}`. Event items have the same
+fields as in the events lists, plus `hidden`. `static/my-submissions.html` is a plain working example.
+
 ## Friends
 
 | Endpoint | Body | Notes |

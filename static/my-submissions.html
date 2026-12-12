@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My submissions</title>
+</head>
+<body>
+  <h2>My submissions</h2>
+  <p id="info"></p>
+
+  <h3>Bhandaras</h3>
+  <ul id="bhandara-list"></ul>
+
+  <h3>Events</h3>
+  <ul id="event-list"></ul>
+
+  <a href="/">Back to map</a>
+
+  <script src="/static/api.js"></script>
+  <script>
+    const info = document.getElementById("info");
+
+    // textContent (never innerHTML) keeps user-written text from running as code
+    function addRow(list, text, onDelete) {
+      const li = document.createElement("li");
+      li.textContent = text + " ";
+      const button = document.createElement("button");
+      button.textContent = "Delete";
+      button.addEventListener("click", async () => {
+        if (!confirm("Delete this for good?")) return;
+        try {
+          await onDelete();
+          li.remove();
+        } catch (err) {
+          info.textContent = err.message;
+        }
+      });
+      li.appendChild(button);
+      list.appendChild(li);
+    }
+
+    (async () => {
+      const me = await campus.me();
+      if (!me.logged_in) {
+        info.textContent = "Please log in first, at /login.";
+        return;
+      }
+
+      const mine = await campus.mySubmissions();
+      const bhandaraList = document.getElementById("bhandara-list");
+      const eventList = document.getElementById("event-list");
+
+      for (const b of mine.bhandaras) {
+        const where = b.place ? b.place.name : "no place";
+        const hidden = b.hidden ? " [hidden]" : "";
+        addRow(bhandaraList,
+               `${where} - ${b.food || ""} (until ${new Date(b.ends_at).toLocaleString()})${hidden}`,
+               () => campus.deleteBhandara(b.id));
+      }
+      for (const e of mine.events) {
+        const hidden = e.hidden ? " [hidden]" : "";
+        addRow(eventList,
+               `${e.title} (${e.category}) - ${new Date(e.starts_at).toLocaleString()}${hidden}`,
+               () => campus.deleteEvent(e.id));
+      }
+      if (!mine.bhandaras.length && !mine.events.length) {
+        info.textContent = "You haven't submitted anything yet.";
+      }
+    })();
+  </script>
+</body>
+</html>

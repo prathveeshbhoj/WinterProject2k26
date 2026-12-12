@@ -70,4 +70,9 @@ const campus = {
   sendMessage: (friendId, body) => api(`/messages/${friendId}`, "POST", { body }),
   markRead: (friendId) => api(`/messages/${friendId}/read`, "POST"),
   unread: () => api("/unread"), // { friendId: count }
+
+  // ----- my submissions -----
+  mySubmissions: () => api("/my-submissions"), // { bhandaras: [...], events: [...] }
+  deleteBhandara: (id) => api(`/bhandaras/${id}`, "DELETE"),
+  deleteEvent: (id) => api(`/events/${id}`, "DELETE"),
 };

@@ -36,6 +36,10 @@ app.register_blueprint(api_write)
 def submit_event_page():
     return send_from_directory("static", "submit-event.html")
 
+@app.route("/my-submissions")
+def my_submissions_page():
+    return send_from_directory("static", "my-submissions.html")
+
 @app.route("/")
 def home():
     now = datetime.now(timezone.utc).isoformat()
@@ -60,7 +64,7 @@ def home():
         folium.Marker([lat, lng], popup=folium.Popup(popup, max_width=250)).add_to(campus_map)
 
     if "username" in session:
-        bar = f"Hi {escape(session['username'])} | <a href='/submit-event'>Submit event</a> | <a href='/logout'>Log out</a>"
+        bar = f"Hi {escape(session['username'])} | <a href='/submit-event'>Submit event</a> | <a href='/my-submissions'>My submissions</a> | <a href='/logout'>Log out</a>"
     else:
         bar = "<a href='/login'>Log in</a> | <a href='/signup'>Sign up</a>"
     campus_map.get_root().html.add_child(folium.Element(
