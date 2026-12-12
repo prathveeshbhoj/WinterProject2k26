@@ -49,6 +49,10 @@ const campus = {
   // ----- events and interests -----
   events: (category = "") => api(`/events/all?category=${encodeURIComponent(category)}`),
   recommendedEvents: () => api("/events/recommended"),
+  // data: { title, category, starts_at, description, ends_at } plus location_id, or latitude,
+  // longitude and place_name for a pinned spot. Category "bhandara" is saved as a bhandara:
+  // ends_at and a location are required, and description becomes the food details.
+  submitEvent: (data) => api("/events", "POST", data),
   interests: () => api("/interests"),
   setInterests: (categories) => api("/interests", "PUT", { categories }),
 

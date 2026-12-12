@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit an event</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <h2>Submit an event</h2>
+  <p id="info"></p>
+
+  <form id="form" hidden>
+    Category:
+    <select name="category" id="category">
+      <option>tech</option>
+      <option>cultural</option>
+      <option>sports</option>
+      <option>talk</option>
+      <option>bhandara</option>
+    </select><br>
+    <div id="title-row">Title: <input name="title" maxlength="100" required></div>
+    Location:
+    <select id="locations">
+      <option value="">Pin on the map (or no location)</option>
+    </select>
+    <p>Or click the map to drop a pin:</p>
+    <div id="map" style="height:350px;max-width:600px"></div>
+    Name of pinned spot: <input id="place_name" maxlength="100"><br>
+    Starts: <input type="datetime-local" name="starts_at" required><br>
+    Ends: <input type="datetime-local" name="ends_at" id="ends"> <span id="ends-hint">(optional)</span><br>
+    <span id="desc-label">Description:</span><br>
+    <textarea name="description" maxlength="500"></textarea><br>
+    <button>Submit</button>
+  </form>
+
+  <a href="/">Back to map</a>
+
+  <script src="/static/api.js"></script>
+  <script>
+    (async () => {
+      const info = document.getElementById("info");
+      const form = document.getElementById("form");
+      const select = document.getElementById("locations");
+      const placeName = document.getElementById("place_name");
+      const category = document.getElementById("category");
+      const titleRow = document.getElementById("title-row");
+      const titleInput = form.elements["title"];
+      const ends = document.getElementById("ends");
+      const endsHint = document.getElementById("ends-hint");
+      const descLabel = document.getElementById("desc-label");
+
+      const me = await campus.me();
+      if (!me.logged_in) {
+        info.textContent = "Please log in first, at /login.";
+        return;
+      }
+
+      // a bhandara has no title, needs an end time, and its text is the food details
+      function updateFields() {
+        const bhandara = category.value === "bhandara";
+        titleRow.hidden = bhandara;
+        titleInput.required = !bhandara;
+        ends.required = bhandara;
+        endsHint.textContent = bhandara ? "(required)" : "(optional)";
+        descLabel.textContent = bhandara ? "Food details:" : "Description:";
+      }
+      category.addEventListener("change", updateFields);
+      updateFields();
+
+      // fill the location dropdown (textContent keeps names from running as HTML)
+      for (const place of await campus.locations()) {
+        const option = document.createElement("option");
+        option.value = place.id;
+        option.textContent = place.name;
+        select.appendChild(option);
+      }
+      form.hidden = false;
+
+      // the map is created after the form is shown, so it gets the right size
+      const map = L.map("map").setView([28.545, 77.192], 16);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                  { attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+      let pin = null;
+      let pinned = null;
+      map.on("click", (e) => {
+        if (pin) pin.setLatLng(e.latlng);
+        else pin = L.marker(e.latlng).addTo(map);
+        pinned = e.latlng;
+        select.value = "";   // a pin replaces the dropdown choice
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const f = new FormData(form);
+        const data = {
+          category: f.get("category"),
+          title: f.get("title"),
+          starts_at: f.get("starts_at"),
+          description: f.get("description"),
+        };
+        if (f.get("ends_at")) data.ends_at = f.get("ends_at");
+        if (select.value) {
+          data.location_id = select.value;
+        } else if (pinned) {
+          data.latitude = pinned.lat;
+          data.longitude = pinned.lng;
+          data.place_name = placeName.value;
+        }
+
+        try {
+          const result = await campus.submitEvent(data);
+          info.textContent = result.message;
+          form.reset();
+          updateFields();
+          if (pin) { map.removeLayer(pin); pin = null; pinned = null; }
+        } catch (err) {
+          info.textContent = err.message;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -76,16 +76,36 @@ New submissions are hidden until the backend owner approves them in Supabase.
 
 ## Events and interests
 
-Categories are `tech`, `cultural`, `sports` and `talk`.
+Event categories (also used for interests) are `tech`, `cultural`, `sports` and `talk`.
+When **submitting**, `bhandara` is accepted too (see below).
 
 | Endpoint | Login? | Notes |
 |---|---|---|
-| `GET /api/events/all?category=` | no | Upcoming events. `category` is optional |
-| `GET /api/events/recommended` | yes | Upcoming events matching the user's interests |
+| `GET /api/events/all?category=` | no | Approved events that have not ended. `category` is optional |
+| `GET /api/events/recommended` | yes | Same, limited to the user's interests |
+| `POST /api/events` | yes | Submit an event, or a bhandara (below) |
 | `GET /api/interests` | yes | `["tech", "sports"]` |
 | `PUT /api/interests` | yes | Body `{"categories": ["tech"]}`. Replaces the list and returns it |
 
-Event: `{"id", "title", "category", "starts_at", "description", "locations": {"name", ...} or null}`
+Event: `{"id", "title", "category", "description", "starts_at", "ends_at" (or null), "place": {"name", "latitude", "longitude"} or null}`
+
+Submit body. The location is optional, so leave it out for an online event:
+
+```json
+{ "title": "Intro to robotics", "category": "tech", "starts_at": "2026-12-15T17:00",
+  "ends_at": "2026-12-15T19:00", "description": "Bring a laptop", "location_id": 3 }
+```
+
+Instead of `location_id` you can send `latitude`, `longitude` and `place_name`, as for bhandaras.
+`ends_at` is optional. Times without a timezone are treated as IST. The title is capped at 100
+characters and the description at 500. New events are hidden until the backend owner approves
+them in Supabase. `static/submit-event.html` is a plain working example of the form.
+
+**Bhandaras use the same endpoint.** Send `"category": "bhandara"` and it is saved as a bhandara,
+so it shows in `GET /api/bhandaras` and on the map, not in the events lists. For a bhandara the
+`title` is not needed, `ends_at` and a location (a saved place or a pin) are required, and
+`description` is saved as the food details (or send `food_details`). `POST /api/bhandaras` still
+works and does the same thing. This means the frontend needs only one "Submit" form.
 
 ## Friends
 
