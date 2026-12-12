@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events</title>
+</head>
+<body>
+  <h2>Upcoming events</h2>
+  <p id="info"></p>
+  <ul id="list"></ul>
+  <a href="/">Back to map</a>
+
+  <script src="/static/api.js"></script>
+  <script>
+    const info = document.getElementById("info");
+    const list = document.getElementById("list");
+
+    // textContent (never innerHTML) keeps user-written text from running as code
+    function addEvent(e, loggedIn) {
+      const li = document.createElement("li");
+      const text = document.createElement("span");
+      const button = document.createElement("button");
+      let going = e.going;
+      let count = e.going_count;
+
+      function refresh() {
+        const place = e.place ? ` at ${e.place.name}` : "";
+        text.textContent = `${e.title} (${e.category})${place}, ` +
+          `${new Date(e.starts_at).toLocaleString()} - ${count} going `;
+        button.textContent = going ? "Not going" : "I'm going";
+      }
+
+      button.addEventListener("click", async () => {
+        try {
+          const result = going ? await campus.notGoing(e.id) : await campus.imGoing(e.id);
+          going = result.going;
+          count = result.going_count;
+          refresh();
+        } catch (err) {
+          info.textContent = err.message;
+        }
+      });
+
+      refresh();
+      li.appendChild(text);
+      if (loggedIn) li.appendChild(button);
+      list.appendChild(li);
+    }
+
+    (async () => {
+      const me = await campus.me();
+      const events = await campus.events();
+      for (const e of events) addEvent(e, me.logged_in);
+      if (!events.length) info.textContent = "No upcoming events yet. ";
+      if (!me.logged_in) info.textContent += "Log in at /login to say you're going.";
+    })();
+  </script>
+</body>
+</html>

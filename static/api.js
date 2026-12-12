@@ -55,6 +55,8 @@ const campus = {
   submitEvent: (data) => api("/events", "POST", data),
   interests: () => api("/interests"),
   setInterests: (categories) => api("/interests", "PUT", { categories }),
+  imGoing: (eventId) => api(`/events/${eventId}/going`, "POST"),     // { going: true, going_count }
+  notGoing: (eventId) => api(`/events/${eventId}/going`, "DELETE"),  // { going: false, going_count }
 
   // ----- friends -----
   searchUsers: (q) => api(`/users/search?q=${encodeURIComponent(q)}`),

@@ -84,10 +84,16 @@ When **submitting**, `bhandara` is accepted too (see below).
 | `GET /api/events/all?category=` | no | Approved events that have not ended. `category` is optional |
 | `GET /api/events/recommended` | yes | Same, limited to the user's interests |
 | `POST /api/events` | yes | Submit an event, or a bhandara (below) |
+| `POST /api/events/<id>/going` | yes | "I'm going". Returns `{"going": true, "going_count": n}`. Safe to call twice |
+| `DELETE /api/events/<id>/going` | yes | Undo it. Returns `{"going": false, "going_count": n}` |
 | `GET /api/interests` | yes | `["tech", "sports"]` |
 | `PUT /api/interests` | yes | Body `{"categories": ["tech"]}`. Replaces the list and returns it |
 
-Event: `{"id", "title", "category", "description", "starts_at", "ends_at" (or null), "place": {"name", "latitude", "longitude"} or null}`
+Event: `{"id", "title", "category", "description", "starts_at", "ends_at" (or null), "place": {"name", "latitude", "longitude"} or null, "going_count", "going"}`
+
+`going_count` is how many people said they're going. `going` is whether the logged-in user did
+(always false when nobody is logged in). The API only gives counts, never names.
+`static/events.html` is a plain working example with the buttons.
 
 Submit body. The location is optional, so leave it out for an online event:
 

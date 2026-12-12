@@ -91,6 +91,7 @@ def home():
                  f"{escape(place['name'])}<br>"
                  f"{time_text}<br>"
                  f"{escape(e['description'] or '')}<br>"
+                 f"{e['going_count']} going<br>"
                  f"<a href='{link}' target='_blank'>Directions</a>")
         folium.Marker([lat, lng], popup=folium.Popup(popup, max_width=250),
                       icon=folium.Icon(color=PIN_COLORS.get(e["category"], "gray"))
