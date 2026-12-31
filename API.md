@@ -1,21 +1,29 @@
 # Campus app: API guide for the frontend
 
 Everything is JSON. All URLs start with `/api` and are relative to the site address
-(`http://127.0.0.1:5001` while developing). Errors look like `{"error": "message"}` with a
+(`http://localhost:5173` while developing the React app). Errors look like `{"error": "message"}` with a
 matching status: 400 bad input, 401 not logged in, 403 not allowed, 404 not found, 409 already exists.
 
 ## Running it locally
 
+The website is the React app in `frontend/`. Run it next to the Flask backend, in two terminals:
+
 1. Ask the backend owner for `SUPABASE_URL` and `SUPABASE_KEY` (the publishable key). Make your own
-   `FLASK_SECRET_KEY` (any long random text). Put all three in a `.env` file. Never commit `.env`.
-2. Follow the setup in README.md, then run `python web.py`.
-3. Put your files in the `static/` folder. They open at `http://127.0.0.1:5001/static/yourpage.html`.
-4. Always use `127.0.0.1`, never `localhost`. The login cookie breaks otherwise.
+   `FLASK_SECRET_KEY` (any long random text). Put them in a `.env` file in the project root, with
+   `SITE_URL=http://localhost:5173`. Never commit `.env`.
+2. Terminal 1, in the project root: `python web.py` (see README.md for the first-time setup).
+3. Terminal 2: `cd frontend && npm install && npm run dev`, then open `http://localhost:5173`.
+4. Open the site at `http://localhost:5173` only. The dev server forwards `/api`, `/login/google`
+   and `/auth` to Flask (see `frontend/vite.config.js`), so the login cookie stays on one address.
 
 Everyone on the team shares one development database, so test data is visible to all of you.
 
 **Log in with Google while developing.** Email sign-up needs a confirmation email, and those only
-reach a few addresses until the backend owner finishes setting up email sending.
+reach a few addresses until the backend owner finishes setting up email sending. The backend owner
+must also have `http://localhost:5173/**` in Supabase's Redirect URLs.
+
+The plain HTML examples in `static/` (and the old Flask pages under `/old/...`) still work and show
+how each endpoint is used, but the React app is the real website.
 
 ## Quick start
 
@@ -49,7 +57,12 @@ whose `message` is safe to show the user. `error.status` holds the HTTP status.
 | `GET /api/me` | | `{"logged_in": false}` or `{"logged_in": true, "user_id", "username", "csrf"}` |
 | `POST /api/signup` | `{username, email, password}` | `{"message": "..."}` |
 | `POST /api/login` | `{email, password}` | `{"username", "csrf"}`, or 401 with a message |
+| `POST /api/resend-confirmation` | `{email}` | Sends the confirmation email again. Always answers with a generic message |
 | `POST /api/logout` | | `{"ok": true}` |
+
+The link in the confirmation email goes to `/api/confirm`, which logs the user in and redirects to `/`.
+If the link can't log them in, it redirects to `/login?confirmed=1` (the account is confirmed, so ask them
+to log in) or `/login?confirm=failed` (the link expired or is invalid, so offer to resend it).
 
 ## Bhandaras and places
 
@@ -162,27 +175,15 @@ for the badges. Stop polling when the tab is hidden.
 - Never ask for or use any Supabase key beginning with `sb_secret_`.
 - Do not hard-code user ids or the site address. Use relative URLs like `/api/me`.
 
-## If you use React, Vue or another dev server
+## How the React app talks to the backend
 
-Make the dev server forward these paths to Flask, so the login cookie stays on one address.
-Vite example (your port may differ):
+`frontend/vite.config.js` already forwards `/api`, `/login/google` and `/auth` to Flask, so call the
+API with relative URLs (`fetch("/api/me")`) and send cookies (`credentials: "include"`). Online, Flask
+serves the built React app itself, so everything lives on one address and nothing else is needed.
 
-```js
-// vite.config.js
-export default {
-  server: {
-    proxy: {
-      "/api": "http://127.0.0.1:5001",
-      "/login/google": "http://127.0.0.1:5001",
-      "/auth": "http://127.0.0.1:5001",
-    },
-  },
-};
-```
-
-Call the API with relative URLs (`fetch("/api/me")`). To use Google login in development, ask the
-backend owner to add your dev address (for example `http://127.0.0.1:5173/**`) to Supabase's
-Redirect URLs.
+Pages the React app owns: `/`, `/login`, `/signup`, `/submit-bhandara`, `/submit-event`, `/bhandaras`,
+`/my-submissions`, `/event-preferences`, and any new page you add. The backend never serves a page at
+those addresses. Don't create a React route that starts with `/api/` or `/old/`.
 
 ## Not built yet
 
@@ -190,5 +191,5 @@ Redirect URLs.
 - Moderation tools. Everything goes live immediately; the backend owner hides a bad submission by
   setting `approved` to false in Supabase.
 - Instant message delivery. For now it is polling.
-- After Google login the user lands on `/` (the plain map page). Tell the backend owner your
-  home page path and it will be changed.
+- A map with pins in the React app (the old Flask map is at `/old/map`). The data is in `/api/bhandaras` and `/api/events/all`.
+- Friends, messages and "I'm going" screens in the React app. The endpoints above are ready.

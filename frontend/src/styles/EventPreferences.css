@@ -1,0 +1,138 @@
+.preferences-page {
+  min-height: 75vh;
+  padding: 70px 20px;
+  background: var(--background, #f8f9fc);
+}
+
+.preferences-container {
+  max-width: 950px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.preferences-container h1 {
+  font-size: 2.5rem;
+  margin: 18px 0 12px;
+  color: var(--text-primary, #202435);
+}
+
+.preferences-description {
+  max-width: 620px;
+  margin: 0 auto 35px;
+  color: var(--text-secondary, #666);
+  line-height: 1.7;
+}
+
+.preferences-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.preference-card {
+  position: relative;
+  padding: 28px 22px;
+  text-align: left;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  color: inherit;
+}
+
+.preference-card:hover {
+  border-color: #a5a9f5;
+}
+
+.preference-card.selected {
+  border-color: #6257d9;
+  background: #f3f2ff;
+}
+
+.preference-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 14px;
+}
+
+.preference-check {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #6257d9;
+  color: white;
+  text-align: center;
+  line-height: 24px;
+}
+
+.preference-card:not(.selected) .preference-check {
+  background: #f0f0f0;
+}
+
+.preference-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.preference-card p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.preferences-count {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.preferences-save-button {
+  display: inline-block;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 8px;
+  background: #6257d9;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.preferences-save-button:hover {
+  background: #5146c5;
+}
+
+.preferences-save-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.preferences-success {
+  color: #16834a;
+  margin-bottom: 15px;
+}
+
+.preferences-error {
+  color: #d32f2f;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+  .preferences-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preferences-container h1 {
+    font-size: 2rem;
+  }
+
+  .preferences-page {
+    padding: 45px 16px;
+  }
+}

@@ -1,0 +1,202 @@
+
+.bhandara-submit-page {
+  min-height: 100vh;
+  padding: 45px 20px;
+  background: var(--background);
+}
+
+.submit-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.submit-back {
+  display: inline-block;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.submit-back:hover {
+  color: var(--accent);
+}
+
+.submit-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.submit-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--accent);
+  background: #eaf1fc;
+  border-radius: 14px;
+}
+
+.submit-heading h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.submit-heading p {
+  font-size: 14px;
+}
+
+.submit-form {
+  padding: 32px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.form-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.form-field label svg {
+  color: var(--accent);
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color: var(--accent);
+}
+
+.location-mode-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.location-mode-options button {
+  padding: 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.location-mode-options button.active {
+  background: #eaf1fc;
+  border: 1px solid var(--accent);
+  color: var(--primary);
+}
+
+.map-picker {
+  padding: 17px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.map-picker p {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.maps-open-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.maps-open-button:hover {
+  background: var(--primary-light);
+}
+
+.map-picker input {
+  background: white;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.submit-button:hover {
+  background: var(--primary-light);
+}
+
+.form-message {
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #eaf1fc;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.submit-note {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 550px) {
+  .submit-form {
+    padding: 22px 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

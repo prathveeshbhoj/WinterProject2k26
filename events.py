@@ -70,7 +70,7 @@ def events_page():
             client.table("user_interests").insert(
                 [{"user_id": session["user_id"], "category": c} for c in chosen]
             ).execute()
-        return redirect("/events")
+        return redirect("/old/events")
 
     session.setdefault("csrf", secrets.token_hex(16))
     interests = get_interests(client)

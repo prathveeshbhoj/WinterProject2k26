@@ -1,0 +1,145 @@
+
+.bhandaras-page {
+  min-height: 100vh;
+  padding: 110px 7% 70px;
+  background: #f8fafc;
+}
+
+.bhandaras-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bhandaras-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.bhandaras-eyebrow {
+  color: #4361ee;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.bhandaras-header h1 {
+  font-size: 38px;
+  margin: 12px 0;
+  color: #172033;
+}
+
+.bhandaras-header p {
+  color: #64748b;
+}
+
+.add-bhandara-button,
+.bhandara-directions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 9px;
+  background: #4361ee;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.bhandara-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+.bhandara-card {
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.bhandara-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.bhandara-icon {
+  color: #4361ee;
+}
+
+.bhandara-status {
+  background: #fff4dc;
+  color: #a66a00;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bhandara-status.ongoing {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.bhandara-card h2 {
+  font-size: 20px;
+  color: #172033;
+  margin-bottom: 10px;
+}
+
+.bhandara-food {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.bhandara-detail {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #64748b;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.bhandara-directions {
+  margin-top: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bhandaras-message,
+.bhandaras-empty,
+.bhandaras-error {
+  text-align: center;
+  padding: 50px 20px;
+  color: #64748b;
+}
+
+.bhandaras-empty h2 {
+  color: #172033;
+  margin: 15px 0 8px;
+}
+
+.bhandaras-error button {
+  margin-top: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .bhandaras-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bhandaras-header h1 {
+    font-size: 30px;
+  }
+}

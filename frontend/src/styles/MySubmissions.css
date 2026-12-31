@@ -1,0 +1,214 @@
+
+.my-submissions-page {
+  min-height: 100vh;
+  padding: 110px 7% 70px;
+  background: #f8fafc;
+}
+
+.my-submissions-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.submissions-back {
+  display: inline-block;
+  color: #64748b;
+  text-decoration: none;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.submissions-back:hover {
+  color: #4361ee;
+}
+
+.my-submissions-heading {
+  margin-bottom: 40px;
+}
+
+.submissions-eyebrow {
+  color: #4361ee;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.my-submissions-heading h1 {
+  font-size: 38px;
+  color: #172033;
+  margin: 12px 0;
+}
+
+.my-submissions-heading p {
+  color: #64748b;
+}
+
+.submission-section {
+  margin-bottom: 45px;
+}
+
+.submission-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #4361ee;
+}
+
+.submission-section-heading h2 {
+  color: #172033;
+  font-size: 23px;
+  margin: 0;
+}
+
+.submission-section-heading span {
+  background: #e9edff;
+  color: #4361ee;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.submissions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+.submission-card {
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.submission-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.submission-type {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #4361ee;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.submission-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.submission-status.pending {
+  background: #fff4dc;
+  color: #a66a00;
+}
+
+.submission-status.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.submission-card h3 {
+  font-size: 20px;
+  color: #172033;
+  margin-bottom: 10px;
+}
+
+.submission-description {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.submission-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #64748b;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.submission-detail svg {
+  flex-shrink: 0;
+}
+
+.delete-submission-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 11px;
+  border: 1px solid #fee2e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete-submission-button:hover {
+  background: #fef2f2;
+}
+
+.delete-submission-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submissions-empty,
+.submissions-message,
+.submissions-error {
+  text-align: center;
+  padding: 45px 20px;
+  color: #64748b;
+}
+
+.submissions-empty h2 {
+  color: #172033;
+  margin: 15px 0 8px;
+}
+
+.submissions-empty a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border-radius: 9px;
+  background: #4361ee;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.submissions-error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.no-submissions {
+  color: #64748b;
+  padding: 20px 0;
+}
+
+@media (max-width: 650px) {
+  .my-submissions-heading h1 {
+    font-size: 30px;
+  }
+}

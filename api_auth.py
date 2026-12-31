@@ -3,11 +3,11 @@ import secrets
 import time
 from functools import wraps
 
-from flask import Blueprint, jsonify, request, session
+from flask import Blueprint, jsonify, redirect, request, session
 from supabase import create_client
 from supabase_auth.errors import AuthError
 
-from auth import finish_login, new_client
+from auth import finish_login, new_client, site_url
 
 api_auth = Blueprint("api_auth", __name__, url_prefix="/api")
 
@@ -78,11 +78,54 @@ def api_signup():
         new_client().auth.sign_up({
             "email": data.get("email", ""),
             "password": data.get("password", ""),
-            "options": {"data": {"username": data.get("username", "")}},
+            "options": {
+                "data": {"username": data.get("username", "")},
+                "email_redirect_to": site_url() + "/api/confirm",
+            },
         })
     except AuthError as e:
         return jsonify({"error": e.message}), 400
     return jsonify({"message": "Account created. Check your email to confirm it, then log in."})
+
+@api_auth.route("/resend-confirmation", methods=["POST"])
+def resend_confirmation():
+    email = str((request.get_json(silent=True) or {}).get("email", "")).strip()
+    if not email:
+        return jsonify({"error": "Email is required."}), 400
+    try:
+        new_client().auth.resend({
+            "type": "signup",
+            "email": email,
+            "options": {"email_redirect_to": site_url() + "/api/confirm"},
+        })
+    except AuthError as e:
+        return jsonify({"error": e.message}), 400
+    return jsonify({"message": "If the account is eligible, a confirmation email has been sent."})
+
+@api_auth.route("/confirm")
+def confirm_email():
+    """Where the link in the confirmation email lands. Always ends in a redirect."""
+    code = request.args.get("code")
+    token_hash = request.args.get("token_hash")
+    token_type = request.args.get("type")
+
+    if not code and not (token_hash and token_type):
+        # Supabase's default email link confirms the account first and then puts the
+        # login tokens after a "#", which a server can never see. So arriving here
+        # with nothing usually means the account is confirmed already: ask them to log in.
+        return redirect("/login?confirmed=1")
+
+    client = new_client()
+    try:
+        if code:
+            result = client.auth.exchange_code_for_session({"auth_code": code})
+        else:
+            result = client.auth.verify_otp({"token_hash": token_hash, "type": token_type})
+    except AuthError:
+        return redirect("/login?confirm=failed")
+
+    finish_login(client, result.user, result.session)
+    return redirect("/")
 
 @api_auth.route("/logout", methods=["POST"])
 @login_required

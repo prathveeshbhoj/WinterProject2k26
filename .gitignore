@@ -4,3 +4,6 @@ venv/
 __pycache__/
 .DS_Store
 tempCodeRunnerFile.py
+node_modules/
+frontend/dist/
+.vs/
