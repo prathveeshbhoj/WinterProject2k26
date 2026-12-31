@@ -1,0 +1,132 @@
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: var(--background);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.auth-logo {
+  display: block;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 750;
+  color: var(--primary);
+  margin-bottom: 38px;
+}
+
+.auth-logo span {
+  color: var(--accent);
+}
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.auth-heading p {
+  font-size: 14px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.auth-card input:focus {
+  border-color: var(--accent);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-submit:hover {
+  background: var(--primary-light);
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.auth-switch a {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+}
+.auth-error {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.resend-link {
+  background: none;
+  border: none;
+  color: #4361ee;
+  cursor: pointer;
+  font: inherit;
+  margin-top: 12px;
+  padding: 8px;
+}
+
+.resend-link:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

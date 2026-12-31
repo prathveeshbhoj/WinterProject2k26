@@ -1,0 +1,152 @@
+
+.event-submit-page {
+  min-height: 100vh;
+  padding: 45px 20px;
+  background: var(--background);
+}
+
+.event-submit-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.event-submit-back {
+  display: inline-block;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.event-submit-back:hover {
+  color: var(--accent);
+}
+
+.event-submit-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.event-submit-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--accent);
+  background: #eaf1fc;
+  border-radius: 14px;
+}
+
+.event-submit-heading h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.event-submit-heading p {
+  font-size: 14px;
+}
+
+.event-submit-form {
+  padding: 32px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.event-form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.event-form-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.event-form-field label svg {
+  color: var(--accent);
+}
+
+.event-form-field input,
+.event-form-field textarea,
+.event-form-field select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.event-form-field textarea {
+  resize: vertical;
+}
+
+.event-form-field input:focus,
+.event-form-field textarea:focus,
+.event-form-field select:focus {
+  border-color: var(--accent);
+}
+
+.event-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.optional-label {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.event-submit-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.event-submit-button:hover {
+  background: var(--primary-light);
+}
+
+.event-form-message {
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #eaf1fc;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.event-submit-note {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 550px) {
+  .event-submit-form {
+    padding: 22px 18px;
+  }
+
+  .event-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

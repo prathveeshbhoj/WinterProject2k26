@@ -9,4 +9,5 @@ result = (supabase.table("bhandaras")
     .execute())
 
 for b in result.data:
-    print(b["locations"]["name"], "-", b["food_details"], "- until", b["ends_at"])
+    location = b.get("locations") or {}
+    print(location.get("name", "Unknown location"), "-", b.get("food_details"), "- until", b.get("ends_at"))

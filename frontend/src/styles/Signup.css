@@ -1,0 +1,183 @@
+
+.signup-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  background: var(--background);
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 40px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.signup-logo {
+  display: block;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 750;
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+
+.signup-logo span {
+  color: var(--accent);
+}
+
+.signup-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.signup-heading h1 {
+  font-size: 28px;
+  margin-bottom: 9px;
+}
+
+.signup-heading p,
+.interest-heading p {
+  font-size: 14px;
+}
+
+.signup-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-card label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.signup-card input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.signup-card input:focus {
+  border-color: var(--accent);
+}
+
+.interest-heading {
+  margin: 12px 0 16px;
+}
+
+.interest-heading h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.interest-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 16px;
+  text-align: left;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.interest-option:hover {
+  border-color: var(--accent);
+}
+
+.interest-option.selected {
+  background: #eaf1fc;
+  border: 2px solid var(--accent);
+  padding: 15px;
+}
+
+.interest-icon {
+  font-size: 24px;
+}
+
+.interest-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.interest-description {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.interest-check {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.signup-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signup-submit:hover {
+  background: var(--primary-light);
+}
+
+.signup-switch {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 24px;
+}
+
+.signup-switch a {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.signup-back {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 500px) {
+  .signup-card {
+    padding: 28px 20px;
+  }
+
+  .interest-grid {
+    grid-template-columns: 1fr;
+  }
+}

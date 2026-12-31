@@ -6,7 +6,8 @@ from supabase import create_client
 from supabase.client import ClientOptions
 from supabase_auth.errors import AuthError
 
-auth = Blueprint("auth", __name__)
+auth = Blueprint("auth", __name__)  # Google login, used by the React app
+old_auth = Blueprint("old_auth", __name__, url_prefix="/old")  # plain test pages
 
 PAGE = """
 <h2>{{ title }}</h2>
@@ -20,8 +21,18 @@ PAGE = """
   <button>{{ title }}</button>
 </form>
 <p><a href="/login/google">Continue with Google</a></p>
-<a href="/signup">Sign up</a> | <a href="/login">Log in</a> | <a href="/">Map</a>
+<a href="/old/signup">Sign up</a> | <a href="/old/login">Log in</a> | <a href="/">Home</a>
 """
+
+def site_url():
+    """The public address of the site, without a trailing slash.
+
+    Set SITE_URL in .env (for example http://localhost:5173 while developing, or
+    https://your-app.onrender.com online). It is used for the links in emails and
+    for the Google login. Without it we fall back to the address of this request.
+    """
+    configured = os.environ.get("SITE_URL", "").strip().rstrip("/")
+    return configured or request.host_url.rstrip("/")
 
 class FlaskSessionStorage:
     """Keeps Supabase's temporary Google-login data in the Flask session."""
@@ -72,7 +83,7 @@ def finish_login(client, user, auth_session):
     session["expires_at"] = auth_session.expires_at
     session["refresh_token"] = auth_session.refresh_token
 
-@auth.route("/signup", methods=["GET", "POST"])
+@old_auth.route("/signup", methods=["GET", "POST"])
 def signup():
     message = ""
     if request.method == "POST":
@@ -87,7 +98,7 @@ def signup():
             message = e.message
     return render_template_string(PAGE, title="Sign up", message=message)
 
-@auth.route("/login", methods=["GET", "POST"])
+@old_auth.route("/login", methods=["GET", "POST"])
 def login():
     message = ""
     if request.method == "POST":
@@ -108,7 +119,7 @@ def login_google():
     client = google_client()
     res = client.auth.sign_in_with_oauth({
         "provider": "google",
-        "options": {"redirect_to": request.host_url + "auth/callback"},
+        "options": {"redirect_to": site_url() + "/auth/callback"},
     })
     return redirect(res.url)
 
@@ -125,7 +136,7 @@ def auth_callback():
     finish_login(client, result.user, result.session)
     return redirect("/")
 
-@auth.route("/logout")
+@old_auth.route("/logout")
 def logout():
     session.clear()
     return redirect("/")
